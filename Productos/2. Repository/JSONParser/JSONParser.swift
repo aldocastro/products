@@ -8,12 +8,10 @@
 import Foundation
 
 protocol JSONParser {
-    associatedtype T: Codable
-
     var filename: String { get }
 
-    func load() throws -> T
-    func save(_ content: T) throws
+    func load<T: Codable>() throws -> T
+    func save<T: Codable>(_ content: T) throws
 }
 
 extension JSONParser {
@@ -29,7 +27,7 @@ extension JSONParser {
         return fileURL
     }
 
-    func load() throws -> T {
+    func load<T: Codable>() throws -> T {
         let data: Data
         do {
             data = try Data(contentsOf: url)
@@ -44,7 +42,7 @@ extension JSONParser {
         }
     }
 
-    func save(_ content: T) throws {
+    func save<T: Codable>(_ content: T) throws {
         let data: Data
         do {
             data = try JSONEncoder().encode(content)

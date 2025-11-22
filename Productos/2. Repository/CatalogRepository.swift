@@ -8,8 +8,6 @@
 import Foundation
 
 protocol Repository: JSONParser {
-    associatedtype T = Catalog
-    
     func load() throws -> Catalog
     func save(_ catalog: Catalog) throws
 }
